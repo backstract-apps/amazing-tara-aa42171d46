@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: amazing-tara-aa42171d46-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-2-backstractelb-7d4cfa-coll-e27d6e89d8594df4b37fe63a6556c4ef/ # e.g. /infallible-naveen-... amazing-tara-aa42171d46/
+  scaleTargetRef:
+    name: amazing-tara-aa42171d46-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: amazing-tara-aa42171d46-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
